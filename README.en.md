@@ -2,7 +2,7 @@
 
 The brachistochrone problem — 500 s / 1920×1080
 
-![Title](docs/stills/final-01-title.png)
+![Title](docs/stills-v2/final-01-title.jpg)
 
 ## Historical background
 
