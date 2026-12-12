@@ -1,2 +1,14 @@
-# the-skipped-step
-《The Skipped Step》EP01 · Brachistochrone — 500 秒数学史纪录短片
+# The Skipped Step · EP01
+
+**Brachistochrone**（最速降线）— 500 秒 / 1920×1080
+
+从 1696 年伯努利的公开挑战讲起：一条曲线如何逼出变分法。
+
+## 状态
+🚧 迁移中：成片进 Release，讲习引擎与分镜进仓库。
+
+## 配套
+- 企划书 v1/v2
+- 字幕台本（中/英）
+- 数学核验日志
+- 配乐设计 v3/v4
