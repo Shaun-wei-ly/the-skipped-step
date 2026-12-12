@@ -2,7 +2,7 @@
 
 最速降线（Brachistochrone）— 500 秒 / 1920×1080
 
-![标题](docs/stills/final-01-title.png)
+![标题](docs/stills-v2/final-01-title.jpg)
 
 ## 史实
 
