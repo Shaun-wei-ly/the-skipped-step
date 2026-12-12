@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>讲习台 prototype</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; background: #050608; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+
+  /* 背景与台面 */
+  #bg { position: absolute; inset: 0;
+        background: radial-gradient(120% 90% at 46% 42%, #0b1220 0%, #06080c 58%, #030406 100%); }
+  #grid { position: absolute; inset: 0; opacity: .05;
+          background-image: linear-gradient(rgba(150,178,220,.7) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(150,178,220,.7) 1px, transparent 1px);
+          background-size: 64px 64px; }
+  #table { position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+           background: linear-gradient(to bottom, rgba(20,24,32,0) 0%, rgba(24,27,34,.9) 45%, #0a0c10 100%); }
+
+  /* HUD */
+  #hud { position: absolute; left: 64px; top: 52px; }
+  #hud .num { font: 600 30px/1 "Cormorant Garamond", "Noto Serif SC", serif; color: #E8C87A; letter-spacing: 2px; }
+  #hud .cn { margin-top: 10px; font: 500 42px/1.2 "Noto Serif SC", serif; color: #EFE9DC; letter-spacing: 2px; }
+  #hud .en { margin-top: 8px; font: 400 15px/1 "Cormorant Garamond", serif; color: rgba(200,210,225,.55); letter-spacing: 5px; }
+  #timecode { position: absolute; right: 64px; top: 56px; font: 400 16px/1 "JetBrains Mono", Consolas, monospace;
+              color: rgba(200,210,225,.45); letter-spacing: 2px; }
+  #points { position: absolute; right: 64px; top: 96px; width: 330px;
+            border-left: 2px solid rgba(232,200,122,.5); padding: 4px 0 4px 18px;
+            font: 400 18px/1.9 "Noto Serif SC", serif; color: rgba(210,216,226,.72); }
+  #points b { color: #E8C87A; font-weight: 600; font-size: 15px; letter-spacing: 3px; display: block; margin-bottom: 4px; }
+
+  /* 板书区 */
+  #board { position: absolute; left: 64px; top: 150px; width: 700px; height: 700px;
+           border-radius: 6px; padding: 44px 46px;
+           background: linear-gradient(160deg, rgba(18,22,30,.92), rgba(10,12,17,.96));
+           box-shadow: 0 40px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.045);
+           border: 1px solid rgba(255,255,255,.05); }
+  #board .kicker { font: 400 14px/1 "Noto Serif SC", serif; color: rgba(200,210,225,.5); letter-spacing: 3px; margin-bottom: 28px; }
+  .step { margin-bottom: 30px; opacity: .55; }
+  .step.on { opacity: 1; }
+  .step .label { font: 400 13px/1 "Noto Serif SC", serif; color: rgba(200,210,225,.45); letter-spacing: 2px; margin-bottom: 8px; }
+  .step .katex { font-size: 34px; color: #E9E4D8; }
+  .step.hl .katex { color: #FFF6E0; text-shadow: 0 0 26px rgba(255,214,140,.45); }
+  .step .katex .accent { color: #E8C87A; }
+  .strike { position: relative; display: inline-block; }
+  .strike::after { content: ''; position: absolute; left: -6px; right: -6px; top: 54%; height: 2px;
+                   background: rgba(255,90,90,.9); transform: rotate(-2.5deg); box-shadow: 0 0 12px rgba(255,80,80,.6); }
+  .note { font: 400 17px/1.6 "Noto Serif SC", serif; color: rgba(150,210,190,.85); letter-spacing: 1px; }
+  .note::before { content: '▸ '; color: #59F2C8; }
+
+  /* 舞台区 */
+  #apparatus { position: absolute; left: 800px; top: 150px; width: 1060px; height: 700px; }
+  #canvas { position: absolute; inset: 0; }
+  #stage_label { position: absolute; left: 40px; top: 24px; font: 400 15px/1 "Noto Serif SC", serif;
+                 color: rgba(200,210,225,.5); letter-spacing: 3px; }
+
+  /* 字幕 */
+  #sub { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%);
+         text-align: center; font: 500 46px/1.5 "Noto Serif SC", serif; color: #F5EEE0;
+         letter-spacing: 3px; text-shadow: 0 2px 18px rgba(0,0,0,.9); white-space: nowrap; }
+  #sub .accent { color: #E8C87A; }
+  /* 后期 */
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(ellipse 76% 64% at 50% 46%, rgba(0,0,0,0) 34%, rgba(0,0,0,.55) 76%, rgba(0,0,0,.92) 100%); }
+  #grain { position: absolute; inset: 0; pointer-events: none; opacity: .035; mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="grid"></div><div id="table"></div>
+
+  <div id="hud">
+    <div class="num">I</div>
+    <div class="cn">第一讲 · 简谐振子</div>
+    <div class="en">THE HARMONIC OSCILLATOR</div>
+  </div>
+  <div id="timecode">01 / 12 · 03:24</div>
+  <div id="points"><b>本集要点</b>建模 · 解方程 · 几何 · 题型</div>
+
+  <div id="board">
+    <div class="kicker">推导链 / DERIVATION</div>
+    <div class="step on"><div class="label">1 · 切向恢复力</div>
+      <div id="f1"></div></div>
+    <div class="step hl"><div class="label">2 · 小角近似（易错点）</div>
+      <div class="strike" id="f2"></div></div>
+    <div class="step on"><div class="label">3 · 线性方程</div>
+      <div id="f3"></div></div>
+    <div class="note">近似不成立时，周期开始依赖振幅。</div>
+  </div>
+
+  <div id="apparatus">
+    <div id="stage_label">模型台 · 单摆</div>
+    <canvas id="canvas" width="1060" height="700"></canvas>
+  </div>
+
+  <div id="sub">为什么小角度下，单摆的周期<span class="accent">与振幅无关</span>？</div>
+  <div id="vignette"></div>
+  <canvas id="grain" width="1920" height="1080"></canvas>
+</div>
+
+<script src="katex/katex.min.js"></script>
+<script>
+function tex(el, s, display) {
+  katex.render(s, el, { throwOnError: false, displayMode: !!display });
+}
+tex(document.getElementById('f1'), String.raw`m L \ddot{\theta} = -m g \sin\theta`, true);
+tex(document.getElementById('f2'), String.raw`\sin\theta \approx \theta`, true);
+tex(document.getElementById('f3'), String.raw`\ddot{\theta} + \frac{g}{L}\,\theta = 0,\quad \omega^2=\frac{g}{L}`, true);
+
+// ---- 舞台：单摆 + 受力 + 投影圆 ----
+const cv = document.getElementById('canvas');
+const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const pivot = { x: 470, y: 150 };
+const L = 330, theta = -0.62;
+const bx = pivot.x + L * Math.sin(theta), by = pivot.y + L * Math.cos(theta);
+
+function line(x1, y1, x2, y2, w, c, glow) {
+  ctx.strokeStyle = c; ctx.lineWidth = w;
+  if (glow) { ctx.shadowBlur = glow; ctx.shadowColor = c; }
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+function arrow(x1, y1, x2, y2, c, w) {
+  line(x1, y1, x2, y2, w, c, 14);
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.fillStyle = c;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 16 * Math.cos(a - 0.42), y2 - 16 * Math.sin(a - 0.42));
+  ctx.lineTo(x2 - 16 * Math.cos(a + 0.42), y2 - 16 * Math.sin(a + 0.42));
+  ctx.closePath(); ctx.fill();
+}
+function label(txt, x, y, c, size, align) {
+  ctx.fillStyle = c; ctx.textAlign = align || 'left';
+  ctx.font = `${size || 20}px "Noto Serif SC", serif`;
+  ctx.fillText(txt, x, y);
+}
+
+// 垂线/角
+line(pivot.x, pivot.y, pivot.x, pivot.y + L + 60, 1, 'rgba(180,200,230,.18)');
+ctx.strokeStyle = 'rgba(232,200,122,.65)'; ctx.lineWidth = 1.4;
+ctx.beginPath(); ctx.arc(pivot.x, pivot.y, 88, Math.PI / 2, Math.PI / 2 + theta); ctx.stroke();
+label('θ', pivot.x + 96, pivot.y + 104, 'rgba(232,200,122,.9)', 24);
+
+// 摆杆与摆球
+line(pivot.x, pivot.y, bx, by, 3.2, 'rgba(235,240,250,.92)', 10);
+ctx.fillStyle = 'rgba(235,240,250,.95)';
+ctx.beginPath(); ctx.arc(pivot.x, pivot.y, 7, 0, 7); ctx.fill();
+const g = ctx.createRadialGradient(bx - 10, by - 12, 4, bx, by, 27);
+g.addColorStop(0, '#fff8e6'); g.addColorStop(.4, '#E8C87A'); g.addColorStop(1, '#8a6a2c');
+ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, 26, 0, 7); ctx.fill();
+
+// 力：重力（金）、切向分量（青）、法向（暗）
+const gx = bx, gy = by + 150;
+arrow(bx, by, gx, gy, 'rgba(232,200,122,.9)', 3);
+label('mg', gx + 12, gy + 6, 'rgba(232,200,122,.95)', 22);
+const tx = bx + L * Math.cos(theta) * -1 * -1, ty = by; // 水平方向近似
+const tactx = bx - Math.sin(theta) * 0 + Math.cos(theta) * 120 * -1;
+arrow(bx, by, bx - Math.cos(theta) * 120, by + Math.sin(theta) * 120, 'rgba(95,211,255,.9)', 3);
+label('mg·sinθ', bx - Math.cos(theta) * 120 - 10, by + Math.sin(theta) * 120 + 30, 'rgba(95,211,255,.95)', 21, 'right');
+
+// 右侧：圆周投影 → 正弦
+const cx = 800, cy = 470, R = 120;
+ctx.strokeStyle = 'rgba(180,200,230,.25)'; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+// 旋转半径
+const ang = 0.9;
+line(cx, cy, cx + R * Math.cos(ang), cy - R * Math.sin(ang), 2, 'rgba(232,200,122,.8)', 10);
+ctx.fillStyle = 'rgba(232,200,122,.95)';
+ctx.beginPath(); ctx.arc(cx + R * Math.cos(ang), cy - R * Math.sin(ang), 7, 0, 7); ctx.fill();
+// 正弦曲线
+ctx.strokeStyle = 'rgba(95,211,255,.85)'; ctx.lineWidth = 2.2;
+ctx.beginPath();
+for (let i = 0; i <= 300; i++) {
+  const x = cx + 160 + i * 1.6;
+  const y = cy - Math.sin(i / 300 * Math.PI * 4) * R * 0.8;
+  i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+}
+ctx.stroke();
+label('x(t) = A·cos(ωt+φ)', cx + 160, cy + 34, 'rgba(200,210,225,.75)', 19);
+label('匀速圆周 → 投影', cx - R - 10, cy - R - 22, 'rgba(200,210,225,.55)', 18);
+
+// 手绘批注：公式下方划线
+ctx.strokeStyle = 'rgba(232,200,122,.85)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.moveTo(cx + 160, cy + 58);
+for (let i = 1; i <= 60; i++) {
+  const x = cx + 160 + i * 4.6;
+  const y = cy + 58 + Math.sin(i * 0.6) * 1.6;
+  ctx.lineTo(x, y);
+}
+ctx.stroke();
+
+// 仪器刻度框
+ctx.strokeStyle = 'rgba(120,140,170,.35)'; ctx.lineWidth = 1;
+ctx.strokeRect(40, 40, W - 80, H - 80);
+
+// 颗粒
+const gr = document.getElementById('grain').getContext('2d');
+const img = gr.createImageData(1920, 1080);
+let seed = 20261206;
+function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+for (let i = 0; i < img.data.length; i += 4) {
+  const v = Math.floor(rnd() * 256);
+  img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+  img.data[i + 3] = 255;
+}
+gr.putImageData(img, 0, 0);
+window.__ready = true;
+</script>
+</body>
+</html>
+
+

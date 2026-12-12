@@ -1,0 +1,20 @@
+[数值] 一般恒等式 d/dx(L-pLp) = Lx + p·(E-L) 最大误差 3.71e-10（有限差分，L=sin x+y²+p²+xyp, y=cos x）
+[推导] 展开：d/dx(L-pLp) = Lx + Ly·p + Lp·y'' - y''Lp - p·d/dx(Lp)
+        = Lx + p·(Ly - d/dx Lp)  ⇒ 若 Lx=0 且满足 E-L，则 d/dx(L-pLp)=0
+[sympy] L - p·L_p - 1/(sqrt(2gy)sqrt(1+p²)) = 0
+[sympy] 摆线 y'(θ) = -sin(theta)/(cos(theta) - 1)
+[sympy] 摆线 y(1+y'²) - 2a = 0
+[sympy] dx/dθ = a(1-cosθ) = a*(1 - cos(theta))（= y/a·a）
+[数值] 端点 (2.0,1.0) -> θ1 = 3.508369 rad (201.015°), a = 0.517200
+[数值] 圆弧: 圆心 (-1.5199,5.5397), R=5.7444, T=1.180418s
+[数值] T_cycloid = 0.805564s, T_straight = 1.009638s, 比值 = 0.7979
+[数值] 守恒量 F = L - p·L_p = 0.221976
+[数值] 等值线 10 条
+[数值] 二分法: 40 次迭代, θ₁=3.5083687685, a=0.5171999217
+[数值] tautochrone: θ0=0.35  T=0.721154s
+[数值] tautochrone: θ0=0.95  T=0.721018s
+[数值] tautochrone: θ0=1.55  T=0.720893s
+[数值] tautochrone: θ0=2.15  T=0.720723s
+[数值] tautochrone: θ0=2.70  T=0.720378s
+[数值] T = π√(a/g) = 0.721348s（与各起点一致）
+[输出] F:\HuaweiMoveData\Users\bx\Desktop\0\我们的新文件夹\02-讲习引擎-试作\data\brachistochrone.js  (385.4 KB)

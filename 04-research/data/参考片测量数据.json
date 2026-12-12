@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "method": "抽帧 1-2s、全分辨率关键帧、ffmpeg scene 检测、音频分频带与包络分析、与 04 参考片拆解同一套视觉指标（480x270 / 6fps）",
+    "caveat": "F 为 2x 速录屏（B站播放器 UI 入镜）；A/B 为 UI 录屏，音频几乎静音（只有点击声），音频结论只对画面成立"
+  },
+  "videos": {
+    "F_quantum": {
+      "file": "C:\\Users\\bx\\Videos\\屏幕录制\\屏幕录制 2026-11-20 043128.mp4",
+      "recorded_duration_s": 151.0,
+      "playback_speed": 2.0,
+      "original_duration_s": 302,
+      "resolution": "1918x1078",
+      "fps": 30,
+      "title_on_screen": "当我问DeepSeek什么是量子力学，他直接做了个视频给我（B站播放页）"
+    },
+    "A_tianhe": {
+      "file": "C:\\Users\\bx\\Videos\\屏幕录制\\屏幕录制 2026-11-20 034214.mp4",
+      "duration_s": 26.2,
+      "resolution": "1762x998",
+      "content": "天河物理考研 AI 助理 No.2 · 量子力学冲刺 第9集 谐振子（升降算符）"
+    },
+    "B_tianhe": {
+      "file": "C:\\Users\\bx\\Videos\\屏幕录制\\屏幕录制 2026-11-20 033950.mp4",
+      "duration_s": 19.13,
+      "resolution": "1894x894",
+      "content": "天河物理考研 AI 助理 No.2 · 电磁学 第11集 位移电流与麦克斯韦方程组"
+    },
+    "ref_1859": {
+      "file": "C:\\Users\\bx\\Videos\\屏幕录制\\屏幕录制 2026-11-22 201812.mp4",
+      "duration_s": 234.47,
+      "note": "《1859-2026》2x 分析副本（原速 469s），此前 04 拆解的对象"
+    }
+  },
+  "F_quantum": {
+    "hard_cuts_recorded_s": [0.867, 6.867, 10.867, 14.867, 45.867, 49.867, 54.8, 70.867, 75.867, 92.867, 104.867, 104.9, 119.867, 138.833, 138.867, 139.1, 142.9, 148.833],
+    "visual_480x270_6fps": {
+      "frame_diff_mean": 9.04,
+      "frame_diff_median": 5.53,
+      "moving_ratio": 0.98,
+      "luma": 26.6,
+      "saturation": 0.41,
+      "hue_median_deg": 236
+    },
+    "audio_16k_mono": {
+      "peak": 0.13,
+      "rms": 0.031,
+      "silence_ratio": 0.009,
+      "active_ratio": 0.763,
+      "spectral_centroid_hz": 126,
+      "bands": {"0-60Hz": 0.530, "60-120Hz": 0.239, "120-250Hz": 0.047, "250-500Hz": 0.047, "500-1k": 0.029, "1k-2k": 0.006, "2k-4k": 0.001, "4k-8k": 0.000},
+      "envelope_modulation_peak_hz": 4.0,
+      "interpretation": "低频为主的配乐/氛围床；2kHz 以上几乎为零，没有人声旁白的频段特征"
+    },
+    "typography_px_at_1078p": {
+      "subtitle_glyph_height": 46,
+      "subtitle_band_y": [879, 933],
+      "chapter_english_line_height": 25,
+      "chapter_chinese_line_height": 45
+    },
+    "chapter_estimate": [
+      {"t_recorded": "0:00-0:06", "content": "开场：粒子云 / 由粒子构成的『人』形，一句字幕"},
+      {"t_recorded": "0:06-0:10", "content": "标题卡：量子 QUANTUM + 光晕"},
+      {"t_recorded": "0:10-0:24", "content": "I 观测：原子轨道、黑体谱、E=hν、能量阶梯、光子"},
+      {"t_recorded": "0:24-0:34", "content": "双缝：电子逐个发射、命中累积、条纹"},
+      {"t_recorded": "0:34-1:02", "content": "III 波函数与不确定性：复波、色散、ΔxΔp≥ℏ/2、氢原子轨道"},
+      {"t_recorded": "1:02-1:34", "content": "V 自旋与纠缠：Bloch 球、双电子、Bell 不等式、多世界、路径积分"},
+      {"t_recorded": "1:34-2:06", "content": "VII 反物质/量子场论：Dirac 方程、真空涨落、费曼图、g/2 十二位"},
+      {"t_recorded": "2:06-2:31", "content": "IX 标准模型 / 下一个百年 / 落版"}
+    ]
+  },
+  "tianhe": {
+    "A": {
+      "duration_s": 26.2,
+      "frame_diff_mean_6fps": 1.84,
+      "frame_diff_median": 0.41,
+      "moving_ratio": 0.51,
+      "luma": 41.8,
+      "saturation": 0.23,
+      "hue_median_deg": 26,
+      "audio": {"peak": 0.04, "silence_ratio": 0.767, "active_ratio": 0.019, "note": "几乎静音，只有点击声"},
+      "layout": "顶部 tabs（引入/升降算符/系数/x与p/判断易错/综合题）+ 右上『本集要点』 + 左侧像素角色与 Claude 语音气泡 + 底部长字幕带 + 中央黑板（题面/公式/ψ0-ψ1 图像/红色划掉旧方法）"
+    },
+    "B": {
+      "duration_s": 19.13,
+      "frame_diff_mean_6fps": 1.8,
+      "luma": 41.0,
+      "audio": {"peak": 0.04, "silence_ratio": 0.681, "note": "几乎静音"},
+      "layout": "左上课程地图（普通物理冲刺 32 集：力学10/电磁学11/热学5/光学5）+ 中央黑板画电容器/场线/环路与曲面 S1/S2 + 逐行写公式并构造矛盾（∮B·dl=μ0I vs 0）"
+    }
+  },
+  "comparison_480x270_6fps": {
+    "ref_1859": {"frame_diff": 5.78, "moving": 0.95, "luma": 31.8, "sat": 0.43, "hue": 180},
+    "F_quantum": {"frame_diff": 9.04, "moving": 0.98, "luma": 26.6, "sat": 0.41, "hue": 236},
+    "voyager": {"frame_diff": 1.27, "moving": 0.66, "luma": 35.4, "sat": 0.36, "hue": 100},
+    "galileo": {"frame_diff": 1.10, "moving": 0.66, "luma": 31.0, "sat": 0.54, "hue": 120},
+    "gravity": {"frame_diff": 1.15, "moving": 0.90, "luma": 17.3, "sat": 0.31, "hue": 228},
+    "demo_europa": {"frame_diff": 1.38, "moving": 0.69, "luma": 33.3, "sat": 0.52, "hue": 206}
+  },
+  "feasibility_prototype": {
+    "what": "用 07 的 DOM+Canvas 技术栈 + 本地 KaTeX 搭了一页『讲习台』静态原型：左侧板书栏（3 步推导，含高亮/红线划掉/旁注）、右侧模型台（单摆+受力矢量+圆周投影）、顶部章节 HUD、底部字幕",
+    "katex": {"version": "0.16.11", "bundle_size_mb": 0.53, "files": 22},
+    "edge_headless_screenshot_s": 2.58,
+    "screenshot_note": "含浏览器启动与页面加载；逐帧渲染需再测（07 实测 ≈0.4-0.6s/帧，2 实例）",
+    "edge_tts": {"version": "7.4.2", "test": "zh-CN-YunxiNeural 合成成功", "boundary": "中文提供 SentenceBoundary（句子级时间戳），可用逐句合成拿到精确时长"}
+  }
+}

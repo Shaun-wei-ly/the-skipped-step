@@ -1,0 +1,15 @@
+{
+  "frames": 15000,
+  "duration_s": 500.0,
+  "frame_diff_mean": 1.17,
+  "frame_diff_median": 1.16,
+  "moving_ratio": 1.0,
+  "luma_mean": 13.6,
+  "luma_min": 11.1,
+  "luma_max": 14.8,
+  "sat_mean": 0.42,
+  "hue_median": 222.0,
+  "longest_still_run_frames": 0,
+  "longest_still_s": 0.0,
+  "blackest_mean_luma": 11.1
+}
