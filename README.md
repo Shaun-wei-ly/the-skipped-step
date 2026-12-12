@@ -1,3 +1,7 @@
+中文 | [English](README.en.md)
+
+---
+
 # The Skipped Step · EP01
 
 **最速降线（Brachistochrone）** — 500 秒 / 1920×1080
